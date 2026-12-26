@@ -21,7 +21,7 @@ public class VinhoController {
     @GetMapping("/vinhos/{id}")
     public Vinho buscarVinhos(@PathVariable int id) {
         for (Vinho vinho : listarVinhos()) {
-            if (vinho.id() == id) {
+            if (vinho.getId() == id) {
                 return vinho;
             }
         }
