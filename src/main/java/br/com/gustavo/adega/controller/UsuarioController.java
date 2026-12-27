@@ -1,17 +1,16 @@
 package br.com.gustavo.adega.controller;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
+
+import br.com.gustavo.adega.model.LoginRequest;
 import br.com.gustavo.adega.model.Usuario;
 import br.com.gustavo.adega.repository.UsuarioRepository;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-
 
 @RestController
-
 public class UsuarioController {
     private UsuarioRepository repository;
 
@@ -21,6 +20,18 @@ public class UsuarioController {
 
     @PostMapping("/usuarios")
     public Usuario cadastrar(@RequestBody Usuario usuario) {
-    return repository.save(usuario);
+        return repository.save(usuario);
+    }
+
+    @PostMapping("/login")
+    public String login(@RequestBody LoginRequest request) {
+        var usuario = repository.findByEmail(request.email())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED, "E-mail ou senha invalidos"));
+        if (usuario.senhaConfere(request.senha())) {
+            return "Login realizado com sucesso!";
+        } else {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "E-mail ou senha invalidos");
+        }
     }
 }

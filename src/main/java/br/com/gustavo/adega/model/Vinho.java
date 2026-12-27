@@ -3,17 +3,16 @@ package br.com.gustavo.adega.model;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 
-@Entity                      
+@Entity
 public class Vinho {
-
-    @Id                      
+    @Id
     private int id;
     private String nome;
     private String tipo;
     private String safra;
     private double preco;
 
-    public Vinho() {         
+    public Vinho() {
     }
 
     public Vinho(int id, String nome, String tipo, String safra, double preco) {

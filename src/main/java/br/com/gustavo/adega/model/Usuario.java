@@ -1,4 +1,5 @@
 package br.com.gustavo.adega.model;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
@@ -23,7 +24,7 @@ public class Usuario {
     }
 
     public Long getId() {
-    return id;
+        return id;
     }
 
     public String getNome() {
@@ -44,5 +45,9 @@ public class Usuario {
 
     public void setSenha(String senha) {
         this.senha = senha;
+    }
+
+    public boolean senhaConfere(String senha) {
+        return this.senha.equals(senha);
     }
 }
