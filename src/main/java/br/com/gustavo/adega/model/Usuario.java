@@ -1,5 +1,7 @@
 package br.com.gustavo.adega.model;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
@@ -47,7 +49,11 @@ public class Usuario {
         this.senha = senha;
     }
 
-    public boolean senhaConfere(String senha) {
-        return this.senha.equals(senha);
+    public boolean senhaConfere(String senha, PasswordEncoder encoder) {
+        return encoder.matches(senha, this.senha);
+    }
+
+    public void protegerSenha(PasswordEncoder encoder) {
+        this.senha = encoder.encode(this.senha);
     }
 }
