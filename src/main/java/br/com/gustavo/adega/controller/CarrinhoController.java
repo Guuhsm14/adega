@@ -1,5 +1,6 @@
 package br.com.gustavo.adega.controller;
 
+import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
 import jakarta.servlet.http.HttpSession;
@@ -55,6 +56,21 @@ public class CarrinhoController {
             carrinho.remove(vinhoId);
         }
 
+    }
+
+    @GetMapping("/carrinho/total")
+    public BigDecimal total(HttpSession session) {
+        Map<Integer, Integer> carrinho = pegarCarrinho(session);
+        BigDecimal total = BigDecimal.ZERO;
+
+        for (var item : carrinho.entrySet()) {
+            var vinho = repository.findById(item.getKey()).orElseThrow();
+            BigDecimal preco = BigDecimal.valueOf(vinho.getPreco());
+            BigDecimal quantidade = BigDecimal.valueOf(item.getValue());
+            total = total.add(preco.multiply(quantidade));
+        }
+
+        return total;
     }
 
     private Map<Integer, Integer> pegarCarrinho(HttpSession session) {
