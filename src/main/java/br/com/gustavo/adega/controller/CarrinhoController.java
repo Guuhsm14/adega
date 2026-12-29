@@ -34,6 +34,29 @@ public class CarrinhoController {
         return pegarCarrinho(session);
     }
 
+    @DeleteMapping("/carrinho/{vinhoId}")
+    public Map<Integer, Integer> remover(@PathVariable int vinhoId, HttpSession session) {
+        if (!repository.existsById(vinhoId)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Vinho nao encontrado");
+        }
+        Map<Integer, Integer> carrinho = pegarCarrinho(session);
+        if (!carrinho.containsKey(vinhoId)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Vinho nao encontrado no carrinho");
+        }
+        removeCarrinhoItem(carrinho, vinhoId);
+        return carrinho;
+    }
+
+    private void removeCarrinhoItem(Map<Integer, Integer> carrinho, int vinhoId) {
+        int quantidadeAtual = carrinho.get(vinhoId);
+        if (quantidadeAtual > 1) {
+            carrinho.put(vinhoId, quantidadeAtual - 1);
+        } else {
+            carrinho.remove(vinhoId);
+        }
+
+    }
+
     private Map<Integer, Integer> pegarCarrinho(HttpSession session) {
         if (session.getAttribute("usuarioId") == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Faca login primeiro");
