@@ -27,7 +27,7 @@ public class UsuarioController {
     @PostMapping("/usuarios")
     public Usuario cadastrar(@RequestBody Usuario usuario) {
         if (repository.findByEmail(usuario.getEmail()).isPresent()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "E-mail ja cadastrado");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "E-mail ja cadastrado");
         }
         usuario.protegerSenha(encoder);
         return repository.save(usuario);
@@ -53,5 +53,11 @@ public class UsuarioController {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Faca login primeiro");
         }
         return "Usuario logado: " + usuarioId;
+    }
+
+    @PostMapping("/logout")
+    public String logout(HttpSession session) {
+        session.invalidate();
+        return "Logout realizado com sucesso!";
     }
 }
