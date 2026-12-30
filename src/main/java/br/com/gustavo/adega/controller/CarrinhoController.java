@@ -8,14 +8,18 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.*;
 import br.com.gustavo.adega.model.ItemCarrinho;
+import br.com.gustavo.adega.model.Pedido;
 import br.com.gustavo.adega.repository.VinhoRepository;
+import br.com.gustavo.adega.repository.PedidoRepository;
 
 @RestController
 public class CarrinhoController {
     private final VinhoRepository repository;
+    private final PedidoRepository pedidoRepository;
 
-    public CarrinhoController(VinhoRepository repository) {
+    public CarrinhoController(VinhoRepository repository, PedidoRepository pedidoRepository) {
         this.repository = repository;
+        this.pedidoRepository = pedidoRepository;
     }
 
     @PostMapping("/carrinho")
@@ -71,6 +75,20 @@ public class CarrinhoController {
         }
 
         return total;
+    }
+
+    @PostMapping("/carrinho/finalizar")
+    public Pedido finalizar(HttpSession session) {
+        Map<Integer, Integer> carrinho = pegarCarrinho(session);
+        if (carrinho.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "BAD_REQUEST: Carrinho vazio");
+        }
+        BigDecimal valor = total(session);
+        Long usuarioId = (Long) session.getAttribute("usuarioId");
+        Pedido pedido = new Pedido(usuarioId, valor, "PAGO");
+        pedidoRepository.save(pedido);
+        carrinho.clear();
+        return pedido;
     }
 
     private Map<Integer, Integer> pegarCarrinho(HttpSession session) {

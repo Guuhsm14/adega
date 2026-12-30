@@ -56,4 +56,5 @@ public class Usuario {
     public void protegerSenha(PasswordEncoder encoder) {
         this.senha = encoder.encode(this.senha);
     }
+
 }
