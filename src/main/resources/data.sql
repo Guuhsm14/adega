@@ -1,4 +1,4 @@
-INSERT INTO vinho (id, nome, tipo, safra, preco)
+INSERT IGNORE INTO vinho (id, nome, tipo, safra, preco)
 VALUES (101, 'Casillero del Diablo Cabernet Sauvignon', 'Tinto', '2022', 65.90),
        (102, 'Miolo Selecao Chardonnay', 'Branco', '2023', 49.90),
        (103, 'Pergola Tinto Suave', 'Suave', '2024', 28.50),

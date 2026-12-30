@@ -3,7 +3,7 @@
 Uma API de loja de vinhos realizando o login, navegação e conclusão da compra do produto selecionado.
 
 ## Tecnologias
-- Java 25, Spring Boot, Spring Data JPA, H2, BCrypt, JUnit e Maven
+- Java 25, Spring Boot, Spring Data JPA, MySQL, Docker, BCrypt, JUnit e Maven
 
 ## Funcionalidades
 - Visualizar os vinhos
@@ -16,28 +16,17 @@ Uma API de loja de vinhos realizando o login, navegação e conclusão da compra
 - Efetuar o logout
 
 ## Como executar
+    export DB_PASSWORD='escolha-uma-senha'
+    docker run --name adega-mysql -e MYSQL_ROOT_PASSWORD="$DB_PASSWORD" -e MYSQL_DATABASE=adega -p 3306:3306 -d mysql:8.4
     bash mvnw spring-boot:run
+
+Aguarde o MySQL iniciar antes do último comando. Nas próximas vezes, use `docker start adega-mysql` no lugar do `docker run`.
 
 ## Como testar
     bash mvnw test
 
+O MySQL precisa estar ligado e a variável `DB_PASSWORD` definida.
+
 ## Rotas
 | Método | Rota | O que faz | Precisa de login? |
-|--------|------|-----------|-------------------|
-| GET | / | Mensagem de boas-vindas | Não |
-| GET | /vinhos | Lista os vinhos | Não |
-| GET | /vinhos/{id} | Busca um vinho pelo id | Não |
-| POST | /usuarios | Cadastra um usuário | Não |
-| POST | /login | Faz o login | Não |
-| GET | /sessao | Mostra quem está logado | Sim |
-| POST | /logout | Encerra a sessão | Não |
-| POST | /carrinho | Adiciona um vinho ao carrinho | Sim |
-| GET | /carrinho | Mostra o carrinho | Sim |
-| DELETE | /carrinho/{vinhoId} | Remove uma unidade do vinho | Sim |
-| GET | /carrinho/total | Calcula o total | Sim |
-| POST | /carrinho/finalizar | Finaliza a compra | Sim |
-
-## Limitações e próximos passos
-- O banco H2 fica em memória: os dados somem ao reiniciar
-- O pagamento é simulado
-- Próximos passos: usar MySQL e criar telas em HTML
+|--------|------|-----------|----------------
