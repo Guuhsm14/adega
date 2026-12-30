@@ -26,6 +26,9 @@ public class UsuarioController {
 
     @PostMapping("/usuarios")
     public Usuario cadastrar(@RequestBody Usuario usuario) {
+        if (repository.findByEmail(usuario.getEmail()).isPresent()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "E-mail ja cadastrado");
+        }
         usuario.protegerSenha(encoder);
         return repository.save(usuario);
     }
