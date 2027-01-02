@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adega - Carrinho</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body class="formulario">
+    <h1>🛒 Carrinho</h1>
+    <ul id="lista"></ul>
+    <h2 id="total"></h2>
+    <button onclick="finalizar()">Finalizar compra</button>
+    <p><a href="catalogo.html">Voltar ao catálogo</a></p>
+
+    <script>
+        async function carregar() {
+            const resposta = await fetch("/carrinho");
+            if (resposta.status === 401) { location.href = "login.html"; return; }
+            const carrinho = await resposta.json();
+            const vinhos = await (await fetch("/vinhos")).json();
+
+            const lista = document.getElementById("lista");
+            for (const [id, quantidade] of Object.entries(carrinho)) {
+                const vinho = vinhos.find(v => v.id == id);
+                const item = document.createElement("li");
+                item.textContent = quantidade + " x " + vinho.nome;
+                lista.appendChild(item);
+            }
+
+            const total = await (await fetch("/carrinho/total")).json();
+            document.getElementById("total").textContent = "Total: R$ " + total.toFixed(2);
+        }
+
+        async function finalizar() {
+            const resposta = await fetch("/carrinho/finalizar", { method: "POST" });
+            if (resposta.ok) {
+                const pedido = await resposta.json();
+                alert("Compra finalizada! Pedido nº " + pedido.id);     // 6.
+                location.href = "catalogo.html";
+            } else {
+                alert("Não foi possível finalizar. O carrinho está vazio?");
+            }
+        }
+
+        carregar();
+    </script>
+</body>
+
+</html>

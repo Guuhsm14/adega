@@ -5,19 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Adega</title>
-    <style>
-        body {
-            font-family: sans-serif;
-            max-width: 600px;
-            margin: auto;
-            padding: 16px;
-        }
-
-        li {
-            padding: 8px 0;
-            border-bottom: 1px solid #ddd;
-        }
-    </style>
+    <link rel="stylesheet" href="estilo.css">
 </head>
 
 <body>
@@ -33,11 +21,28 @@
             for (const vinho of vinhos) {
                 const item = document.createElement("li");
                 item.textContent = vinho.nome + " - R$ " + vinho.preco.toFixed(2);
+
+                const botao = document.createElement("button");
+                botao.textContent = "Adicionar";
+                botao.onclick = () => adicionar(vinho.id);
+
+                item.append(" ", botao);
                 lista.appendChild(item);
             }
         }
-
         carregarVinhos();
+
+        async function adicionar(id) {
+            const resposta = await fetch("/carrinho", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ vinhoId: id, quantidade: 1 })
+            });
+
+            if (resposta.ok) alert("Adicionado ao carrinho!");
+            else if (resposta.status === 401) location.href = "login.html";
+            else alert("Erro ao adicionar.");
+        }
     </script>
 </body>
 
