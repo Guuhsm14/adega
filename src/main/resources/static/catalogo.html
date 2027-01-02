@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adega</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 600px;
+            margin: auto;
+            padding: 16px;
+        }
+
+        li {
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🍷 Nossa Adega</h1>
+    <ul id="lista"></ul>
+
+    <script>
+        async function carregarVinhos() {
+            const resposta = await fetch("/vinhos");
+            const vinhos = await resposta.json();
+            const lista = document.getElementById("lista");
+
+            for (const vinho of vinhos) {
+                const item = document.createElement("li");
+                item.textContent = vinho.nome + " - R$ " + vinho.preco.toFixed(2);
+                lista.appendChild(item);
+            }
+        }
+
+        carregarVinhos();
+    </script>
+</body>
+
+</html>
